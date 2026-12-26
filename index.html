@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>신방점 무료 요금 점검</title>
+<meta name="description" content="신방동 주민을 위한 1분 무료 휴대폰 요금 점검. 이름·전화번호 입력 없이, 내 요금에서 새는 돈이 있는지 바로 확인하세요." />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --bg:#f4f6f9; --surface:#ffffff; --surface-2:#eef1f6;
+    --ink:#131a26; --ink-2:#4a5568; --ink-3:#7c8798;
+    --line:#dde3ec; --accent:#e6002d; --accent-ink:#ffffff;
+    --accent-soft:#fdecef; --good:#0a7d4f; --good-soft:#e4f4ec;
+    --warn:#b25e00; --warn-soft:#fdf0dd; --navy:#16233c;
+    --shadow:0 10px 30px rgba(19,26,38,.08);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1117; --surface:#161c26; --surface-2:#1d2534;
+      --ink:#eef2f8; --ink-2:#b3bdcc; --ink-3:#8593a8;
+      --line:#2a3446; --accent:#ff3355; --accent-soft:#33161f;
+      --good:#3ecf8e; --good-soft:#123527; --warn:#f0a24a; --warn-soft:#38260f;
+      --navy:#0a0f1a; --shadow:0 10px 30px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased; overflow-anchor:none;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 18px 64px}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:38px 0 8px}
+  .hero .where{
+    display:inline-flex;align-items:center;gap:7px;font-size:.86rem;font-weight:700;
+    color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:6px 13px;
+  }
+  .hero .where .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  h1{font-size:clamp(1.9rem,7.2vw,2.9rem);line-height:1.16;letter-spacing:-.02em;margin:18px 0 12px;font-weight:800}
+  h1 .hl{color:var(--accent)}
+  .hero p.lead{font-size:1.06rem;color:var(--ink-2);margin:0 0 22px;max-width:34em}
+  .hero-facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .hero-facts span{
+    font-size:.88rem;font-weight:600;color:var(--ink-2);
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 13px;
+  }
+  .hero-facts b{color:var(--ink)}
+
+  /* ---------- quiz card ---------- */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px}
+  .quiz-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .quiz-top .step-label{font-size:.86rem;font-weight:700;color:var(--ink-3);letter-spacing:.02em}
+  .quiz-top .step-label b{color:var(--accent)}
+  .back-btn{
+    min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink-2);font-size:.88rem;font-weight:600;
+  }
+  .back-btn[hidden]{display:none}
+  .progress{height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-bottom:24px}
+  .progress i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .35s ease}
+  .q-title{font-size:1.32rem;font-weight:800;letter-spacing:-.01em;line-height:1.35;margin:0 0 6px}
+  .q-sub{color:var(--ink-2);font-size:.95rem;margin:0 0 20px}
+  .options{display:grid;gap:10px}
+  .opt{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;
+    min-height:58px;padding:14px 18px;border-radius:14px;
+    border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+    font-size:1.02rem;font-weight:600;transition:border-color .15s,background .15s,transform .1s;
+  }
+  .opt small{display:block;font-weight:500;color:var(--ink-3);font-size:.86rem;margin-top:2px}
+  .opt .arr{color:var(--ink-3);font-size:1.1rem;flex:none}
+  .opt:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .opt:active{transform:scale(.99)}
+  .opt.picked{border-color:var(--accent);background:var(--accent-soft)}
+  .quiz-note{margin:18px 0 0;font-size:.86rem;color:var(--ink-3);text-align:center}
+
+  /* ---------- result ---------- */
+  .result[hidden]{display:none}
+  .receipt{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:26px 22px;position:relative;
+  }
+  .receipt .r-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+    font-size:.85rem;font-weight:700;color:var(--ink-3);letter-spacing:.04em}
+  .receipt h2{font-size:1.55rem;line-height:1.3;letter-spacing:-.01em;margin:12px 0 8px;font-weight:800}
+  .receipt .r-lead{color:var(--ink-2);margin:0 0 20px}
+  .score-row{display:flex;align-items:center;gap:18px;background:var(--surface-2);border-radius:14px;padding:16px 18px;margin-bottom:20px}
+  .score-num{font-size:2.4rem;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+  .score-num small{font-size:.95rem;font-weight:700;color:var(--ink-3)}
+  .score-meta{flex:1;min-width:0}
+  .score-meta .grade{font-weight:800;font-size:1rem;margin-bottom:6px}
+  .meter{height:10px;border-radius:999px;background:var(--surface);overflow:hidden}
+  .meter i{display:block;height:100%;width:0;border-radius:999px;background:var(--accent);transition:width .8s ease}
+  .score-meta .cap{font-size:.82rem;color:var(--ink-3);margin-top:6px}
+  .dash{border:none;border-top:2px dashed var(--line);margin:22px 0}
+  .findings{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+  .findings li{display:flex;gap:12px;align-items:flex-start}
+  .tag{flex:none;font-size:.74rem;font-weight:800;border-radius:6px;padding:3px 8px;margin-top:2px;letter-spacing:.02em}
+  .tag.must{background:var(--accent-soft);color:var(--accent)}
+  .tag.look{background:var(--warn-soft);color:var(--warn)}
+  .tag.ok{background:var(--good-soft);color:var(--good)}
+  .findings b{display:block;font-size:1rem}
+  .findings p{margin:2px 0 0;color:var(--ink-2);font-size:.94rem}
+  .answers{margin:0;display:grid;gap:0}
+  .answers div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dotted var(--line);font-size:.95rem}
+  .answers div:last-child{border-bottom:none}
+  .answers dt{color:var(--ink-3);flex:none}
+  .answers dd{margin:0;font-weight:700;text-align:right}
+  .cta-box{background:var(--navy);color:#eef2f8;border-radius:var(--radius);padding:24px 22px;margin-top:18px}
+  @media (prefers-color-scheme: dark){ .cta-box{border:1px solid var(--line)} }
+  .cta-box h3{margin:0 0 8px;font-size:1.22rem;letter-spacing:-.01em}
+  .cta-box p{margin:0 0 16px;color:#b9c4d6;font-size:.96rem}
+  .cta-box ul{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:8px;font-size:.96rem}
+  .cta-box li{display:flex;gap:9px;align-items:flex-start}
+  .cta-box li::before{content:"✓";color:#ff5c7a;font-weight:800;flex:none}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{
+    min-height:52px;padding:13px 22px;border-radius:14px;border:none;
+    font-size:1rem;font-weight:800;display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-ghost{background:transparent;color:#eef2f8;border:1.5px solid #3a4a66}
+  .btn-light{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+  .result-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .btn-naver{background:#03c75a;color:#fff;text-decoration:none}
+  .store-card{display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px}
+  .store-card h3{margin:0 0 4px;font-size:1.12rem}
+  .store-card p{margin:0;color:var(--ink-2);font-size:.94rem}
+  .plan{margin:14px 0 4px;padding:0;list-style:none;display:grid;gap:10px}
+  .plan li{display:flex;gap:12px;align-items:flex-start;background:var(--surface-2);border-radius:12px;padding:13px 15px}
+  .plan .rank{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;
+    font-weight:800;font-size:.85rem;display:grid;place-items:center;margin-top:1px}
+  .plan b{display:block;font-size:.98rem}
+  .plan p{margin:2px 0 0;color:var(--ink-2);font-size:.9rem}
+
+  /* ---------- sections ---------- */
+  section.block{margin-top:52px}
+  .block h2{font-size:1.45rem;letter-spacing:-.01em;margin:0 0 8px;font-weight:800}
+  .block .sub{color:var(--ink-2);margin:0 0 20px}
+  .promise{display:grid;gap:12px}
+  @media(min-width:640px){ .promise{grid-template-columns:repeat(3,1fr)} }
+  .promise article{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .promise .no{font-size:.82rem;font-weight:800;color:var(--accent);letter-spacing:.06em}
+  .promise h3{margin:8px 0 6px;font-size:1.05rem}
+  .promise p{margin:0;color:var(--ink-2);font-size:.94rem}
+  .steps{display:grid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px 22px}
+  .steps li{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);list-style:none;align-items:flex-start}
+  .steps li:last-child{border-bottom:none}
+  .steps{margin:0}
+  .steps .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+    font-weight:800;display:grid;place-items:center;font-size:.95rem}
+  .steps b{display:block}
+  .steps p{margin:2px 0 0;color:var(--ink-2);font-size:.94rem}
+  .faq{display:grid;gap:10px}
+  .faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 20px}
+  .faq summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";margin-left:auto;color:var(--ink-3);font-size:1.25rem;font-weight:600}
+  .faq details[open] summary::after{content:"–"}
+  .faq p{margin:0 0 16px;color:var(--ink-2);font-size:.95rem}
+
+  /* ---------- owner ---------- */
+  .owner{margin-top:64px;border:1.5px dashed var(--line);border-radius:var(--radius);padding:6px 22px;background:var(--surface)}
+  .owner summary{min-height:52px;display:flex;align-items:center;font-weight:800;cursor:pointer;list-style:none}
+  .owner summary::-webkit-details-marker{display:none}
+  .owner summary::after{content:"+";margin-left:auto;color:var(--ink-3);font-size:1.25rem}
+  .owner[open] summary::after{content:"–"}
+  .owner .inner{padding-bottom:20px}
+  .owner p{color:var(--ink-2);font-size:.94rem}
+  .promo{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+  .promo h4{margin:0 0 4px;font-size:.98rem}
+  .promo .when{font-size:.84rem;color:var(--ink-3);margin:0 0 10px}
+  .promo pre{
+    margin:0 0 12px;white-space:pre-wrap;word-break:keep-all;font:inherit;font-size:.92rem;
+    background:var(--surface-2);border-radius:10px;padding:14px;color:var(--ink);
+  }
+  .copy-btn{min-height:44px;padding:10px 18px;border-radius:11px;border:none;background:var(--ink);color:var(--bg);font-weight:800;font-size:.92rem}
+  footer{margin-top:48px;text-align:center;color:var(--ink-3);font-size:.86rem;line-height:1.7}
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);background:var(--ink);color:var(--bg);
+    padding:13px 22px;border-radius:999px;font-weight:700;font-size:.94rem;
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:90vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="where"><span class="dot"></span>신방동 · 신방점 무료 요금 점검</span>
+    <h1>내 휴대폰 요금,<br><span class="hl">새는 돈</span> 없을까요?</h1>
+    <p class="lead">질문 7개, 1분이면 됩니다. 지금 요금에서 줄일 수 있는 구멍이 있는지, 바꾸는 게 나은지 그대로가 나은지 솔직하게 알려드려요.</p>
+    <div class="hero-facts">
+      <span><b>1분</b>이면 끝</span>
+      <span>이름·전화번호 <b>안 받아요</b></span>
+      <span>점검만 하고 가셔도 <b>OK</b></span>
+    </div>
+  </header>
+
+  <!-- quiz -->
+  <div class="card" id="quizCard" aria-live="polite">
+    <div class="quiz-top">
+      <span class="step-label" id="stepLabel"></span>
+      <button type="button" class="back-btn" id="backBtn" hidden>← 이전</button>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+    <h2 class="q-title" id="qTitle"></h2>
+    <p class="q-sub" id="qSub"></p>
+    <div class="options" id="options"></div>
+    <p class="quiz-note">모르는 항목은 “잘 모르겠어요”를 눌러주세요. 그 자체가 점검 포인트예요.</p>
+  </div>
+
+  <!-- result -->
+  <div class="result" id="result" hidden>
+    <div class="receipt">
+      <div class="r-head"><span>신방점 요금 점검 결과</span><span id="rDate"></span></div>
+      <h2 id="rTitle"></h2>
+      <p class="r-lead" id="rLead"></p>
+      <div class="score-row">
+        <div class="score-num"><span id="scoreNum">0</span><small> / 100</small></div>
+        <div class="score-meta">
+          <div class="grade" id="scoreGrade"></div>
+          <div class="meter" aria-hidden="true"><i id="meterBar"></i></div>
+          <div class="cap">점수가 높을수록 줄일 여지가 크다는 뜻이에요. 실제 금액은 고지서를 봐야 정확히 나와요.</div>
+        </div>
+      </div>
+      <ul class="findings" id="findings"></ul>
+      <hr class="dash" />
+      <dl class="answers" id="answers"></dl>
+    </div>
+
+    <div class="cta-box">
+      <h3>이 결과, 매장에서 그대로 대조해드릴게요</h3>
+      <p>결과 화면을 캡처해서 신방점에 들러주세요. 고지서 숫자와 하나씩 맞춰보고, 줄일 수 있는 항목만 골라서 설명드립니다.</p>
+      <ul>
+        <li>최근 요금 고지서 또는 통신사 앱 화면</li>
+        <li>기기변경까지 상담하실 거면 신분증</li>
+        <li>가족 결합 상담 시 가족관계 확인 서류가 필요할 수 있어요</li>
+      </ul>
+      <div class="cta-actions">
+        <a class="btn btn-naver" href="https://map.naver.com/p/search/%EC%8B%A0%EB%B0%A9%EB%8F%99%20kt/place/2018135149?placePath=%2Fhome%3Fbk_query%3D%EC%8B%A0%EB%B0%A9%EB%8F%99%20kt%26entry%3Dpll%26fromNxList%3Dtrue%26from%3Dmap%26fromPanelNum%3D2%26timestamp%3D202612261143%26locale%3Dko%26svcName%3Dmap_pcv5%26searchText%3D%EC%8B%A0%EB%B0%A9%EB%8F%99%20kt&entry=pll&from=nx&fromNxList=true&searchType=place" target="_blank" rel="noopener">네이버 지도에서 신방점 보기</a>
+        <button type="button" class="btn btn-primary" id="copyResultBtn">결과 복사하기</button>
+        <button type="button" class="btn btn-ghost" id="restartBtn">처음부터 다시</button>
+      </div>
+    </div>
+    <div class="result-actions">
+      <button type="button" class="btn btn-light" id="familyBtn">가족 요금도 점검하기</button>
+    </div>
+  </div>
+
+  <!-- store -->
+  <section class="block">
+    <div class="store-card">
+      <div>
+        <h3>KT 신방점 오시는 길</h3>
+        <p>주소·영업시간·전화번호는 네이버 플레이스에서 바로 확인하세요. 점검 결과 캡처해서 들러주시면 고지서와 대조해드립니다.</p>
+      </div>
+      <a class="btn btn-naver" href="https://map.naver.com/p/search/%EC%8B%A0%EB%B0%A9%EB%8F%99%20kt/place/2018135149?placePath=%2Fhome%3Fbk_query%3D%EC%8B%A0%EB%B0%A9%EB%8F%99%20kt%26entry%3Dpll%26fromNxList%3Dtrue%26from%3Dmap%26fromPanelNum%3D2%26timestamp%3D202612261143%26locale%3Dko%26svcName%3Dmap_pcv5%26searchText%3D%EC%8B%A0%EB%B0%A9%EB%8F%99%20kt&entry=pll&from=nx&fromNxList=true&searchType=place" target="_blank" rel="noopener">네이버 지도 열기</a>
+    </div>
+  </section>
+
+  <!-- promise -->
+  <section class="block">
+    <h2>신방점의 약속 세 가지</h2>
+    <p class="sub">휴대폰 살 때 제일 무서운 건 “속는 것”이잖아요. 그래서 이렇게 합니다.</p>
+    <div class="promise">
+      <article>
+        <span class="no">약속 1</span>
+        <h3>조건은 줄마다 나눠서</h3>
+        <p>지원금, 요금할인, 약정 기간을 한 덩어리로 뭉개지 않고 줄마다 나눠서 적어 보여드립니다.</p>
+      </article>
+      <article>
+        <span class="no">약속 2</span>
+        <h3>안 바꾸는 게 나으면 그대로</h3>
+        <p>지금 요금이 이미 알뜰하면 “그대로 쓰세요”라고 말씀드립니다. 점검 결과에도 그렇게 나와요.</p>
+      </article>
+      <article>
+        <span class="no">약속 3</span>
+        <h3>점검만 하고 가셔도 됩니다</h3>
+        <p>요금 점검은 무료입니다. 상담받고 집에 가서 천천히 생각하셔도 아무도 붙잡지 않아요.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- how -->
+  <section class="block">
+    <h2>이렇게 진행돼요</h2>
+    <p class="sub">온라인에서 1분, 매장에서 짧게 대조하면 끝입니다.</p>
+    <ol class="steps">
+      <li><span class="n">1</span><div><b>여기서 1분 점검</b><p>질문 7개에 답하면 줄일 여지가 있는지 바로 나옵니다.</p></div></li>
+      <li><span class="n">2</span><div><b>결과 화면 캡처</b><p>캡처하거나 “결과 복사하기”로 저장해 두세요.</p></div></li>
+      <li><span class="n">3</span><div><b>신방점 방문해서 대조</b><p>고지서 숫자와 맞춰보고, 실제로 줄일 수 있는 항목과 금액을 확인합니다.</p></div></li>
+      <li><span class="n">4</span><div><b>결정은 천천히</b><p>바꾸는 게 이득일 때만, 원하실 때 진행합니다. 약정 만료가 멀면 그 시점에 다시 알려드릴 수도 있어요.</p></div></li>
+    </ol>
+  </section>
+
+  <!-- faq -->
+  <section class="block">
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>정말 무료인가요?</summary>
+        <p>네, 요금 점검과 상담은 무료입니다. 점검 결과만 보고 가셔도 됩니다.</p>
+      </details>
+      <details>
+        <summary>개인정보를 입력해야 하나요?</summary>
+        <p>아니요. 이 페이지는 이름도 전화번호도 받지 않습니다. 답하신 내용은 이 화면에서 결과 계산에만 쓰이고 어디에도 저장·전송되지 않아요.</p>
+      </details>
+      <details>
+        <summary>KT가 아니어도 점검할 수 있나요?</summary>
+        <p>네, SKT·LG U+·알뜰폰 모두 점검할 수 있습니다. 지금 통신사를 그대로 유지하는 게 나은 경우도 솔직히 말씀드립니다.</p>
+      </details>
+      <details>
+        <summary>점검하면 꼭 바꿔야 하나요?</summary>
+        <p>아니요. 약정이 많이 남았거나 지금 요금이 알뜰하면 바꾸지 않는 쪽을 권합니다. 위약금·할부 잔액을 먼저 확인하고 비교하는 게 순서예요.</p>
+      </details>
+      <details>
+        <summary>가족 요금도 같이 볼 수 있나요?</summary>
+        <p>네, 오히려 가족 단위로 보면 결합할인에서 줄일 여지가 자주 나옵니다. 가족분 결과도 각각 점검해서 함께 가져오시면 더 정확해요.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- owner tools -->
+  <details class="owner" id="ownerBox">
+    <summary>점장님용 · 홍보 문구와 활용법</summary>
+    <div class="inner">
+      <p>네이버 플레이스 링크는 결과 화면과 매장 안내 카드에 연결해뒀어요. 주소·영업시간·전화는 플레이스에서 바로 보이니 따로 적지 않았습니다.</p>
+      <p><b>이 페이지, 어디에 홍보할까요?</b> 신방동 주민 내방이 목표라 가까운 순서대로 갑니다. 아래 문구의 <b>[점검 페이지 링크]</b> 자리에 이 페이지 공유 링크를 붙여넣어 쓰세요.</p>
+      <ol class="plan">
+        <li><span class="rank">1</span><div><b>네이버 플레이스 (가장 먼저)</b><p>“신방동 KT” 검색해서 들어오는 사람이 제일 많아요. 소개글 첫 줄을 아래 문구로 바꾸고, 소식·사진 캡션에도 점검 링크를 반복 노출하세요. 상담 후 영수증 리뷰를 부탁하면 검색 순위에도 도움이 됩니다.</p></div></li>
+        <li><span class="rank">2</span><div><b>당근 비즈프로필 소식 · 주 2회</b><p>동네 주민에게 바로 닿는 채널이에요. 아래 문구로 올리고, 실제 점검 사례(개인정보 제외)를 한 줄씩 바꿔가며 재게시하세요.</p></div></li>
+        <li><span class="rank">3</span><div><b>카카오채널 단골 안내</b><p>이미 쌓인 단골에게 약정 만료 시기에 맞춰 보내면 재방문으로 이어져요. 전체 발송보다 만료 임박 고객 위주가 효과적입니다.</p></div></li>
+        <li><span class="rank">4</span><div><b>매장 QR · NFC</b><p>카운터·창문·영수증에 QR을 붙이고 NFC 태그에 같은 링크를 걸어두면, 내방 고객이 기다리는 동안 바로 점검하고 상담으로 이어집니다.</p></div></li>
+        <li><span class="rank">5</span><div><b>Threads · 네이버 블로그</b><p>동네 밖 유입과 검색 노출용이에요. 주 2~3회 짧은 글로 점검 사례를 쌓으면 플레이스·당근 문구의 소재도 됩니다.</p></div></li>
+      </ol>
+
+      <div class="promo">
+        <h4>당근 비즈프로필 소식</h4>
+        <p class="when">주 2회 · 조건은 줄마다 나눠 적는 게 신뢰 포인트</p>
+        <pre id="promo1">신방동 주민분들, 휴대폰 요금 1분 무료 점검 해보세요 📱
+
+✔ 이름·전화번호 입력 없음
+✔ 질문 7개면 줄일 여지 있는지 바로 확인
+✔ 점검만 하고 가셔도 됩니다
+
+결과 화면 캡처해서 신방점에 들러주시면 고지서와 하나씩 대조해드립니다.
+안 바꾸는 게 나으면 그대로 쓰시라고 말씀드려요.
+
+👉 무료 점검: [점검 페이지 링크]
+📍 매장 위치·영업시간: [네이버 플레이스 링크]
+#신방동 #휴대폰요금 #요금점검 #기기변경</pre>
+        <button type="button" class="copy-btn" data-copy="promo1">문구 복사</button>
+      </div>
+
+      <div class="promo">
+        <h4>네이버 플레이스 소개 첫 줄</h4>
+        <p class="when">소개글 맨 앞 + 사진 캡션에 반복 노출</p>
+        <pre id="promo2">신방동 휴대폰 대리점 · 기기변경/번호이동 상담, 1분 무료 요금 점검부터 해보세요. 지원금·요금할인·약정을 줄마다 나눠 설명드립니다. [점검 페이지 링크]</pre>
+        <button type="button" class="copy-btn" data-copy="promo2">문구 복사</button>
+      </div>
+
+      <div class="promo">
+        <h4>카카오채널 단골 안내</h4>
+        <p class="when">약정 만료가 가까운 단골에게 시기 맞춰 발송</p>
+        <pre id="promo3">[신방점] 안녕하세요, 김수안 점장입니다.
+약정 만료 시기가 다가와서 안내드려요.
+
+바꾸기 전에 지금 요금부터 1분 점검해보세요.
+줄일 여지가 있는지, 그대로가 나은지 솔직히 알려드립니다.
+
+👉 무료 요금 점검: [점검 페이지 링크]
+결과 캡처해서 들러주시면 고지서와 대조해드릴게요.</pre>
+        <button type="button" class="copy-btn" data-copy="promo3">문구 복사</button>
+      </div>
+
+      <div class="promo">
+        <h4>Threads · SNS 짧은 글</h4>
+        <p class="when">주 2~3회 · 실제 점검 사례(개인정보 제외)와 함께</p>
+        <pre id="promo4">휴대폰 요금, 매달 새는 돈 없을까요?
+이름·번호 입력 없이 1분 점검 만들었습니다.
+안 바꾸는 게 나으면 결과에 그대로 나와요.
+신방동 주민분들, 결과 캡처해서 들러주세요.
+[점검 페이지 링크]</pre>
+        <button type="button" class="copy-btn" data-copy="promo4">문구 복사</button>
+      </div>
+    </div>
+  </details>
+
+  <footer>
+    신방점 무료 요금 점검 · 점검 결과는 참고용이며 실제 절약 금액은 고지서 확인 후 확정됩니다.<br>
+    이 페이지는 입력 내용을 저장하거나 전송하지 않습니다.
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var QUESTIONS = [
+    { id:"carrier", title:"지금 어느 통신사를 쓰고 계세요?", sub:"알뜰폰도 괜찮아요. 그대로 골라주세요.",
+      options:[
+        {v:"kt", label:"KT"},
+        {v:"skt", label:"SKT"},
+        {v:"lgu", label:"LG U+"},
+        {v:"mvno", label:"알뜰폰"},
+        {v:"unknown", label:"잘 모르겠어요"}
+      ]},
+    { id:"bill", title:"한 달 휴대폰 요금이 얼마쯤 나오세요?", sub:"기기 할부금이 포함된 총액 기준이에요.",
+      options:[
+        {v:"under3", label:"3만 원 이하"},
+        {v:"3to5", label:"3만~5만 원"},
+        {v:"5to7", label:"5만~7만 원"},
+        {v:"7to9", label:"7만~9만 원"},
+        {v:"over9", label:"9만 원 이상"},
+        {v:"unknown", label:"잘 모르겠어요", small:"고지서를 안 본 지 오래됐어요"}
+      ]},
+    { id:"data", title:"데이터는 얼마나 쓰세요?", sub:"평소 한 달 사용량에 가까운 쪽으로요.",
+      options:[
+        {v:"wifi", label:"거의 와이파이만 써요"},
+        {v:"under5", label:"월 5GB 이하"},
+        {v:"around10", label:"월 10GB 안팎"},
+        {v:"unlimited", label:"무제한이 필요해요"},
+        {v:"unknown", label:"잘 모르겠어요"}
+      ]},
+    { id:"contract", title:"약정이나 기기 할부는 얼마나 남았어요?", sub:"바꿀 수 있는 시점을 가늠하는 질문이에요.",
+      options:[
+        {v:"done", label:"끝났어요 / 없어요"},
+        {v:"under6", label:"6개월 이내에 끝나요"},
+        {v:"6to12", label:"6개월~1년 남았어요"},
+        {v:"over12", label:"1년 이상 남았어요"},
+        {v:"unknown", label:"잘 모르겠어요"}
+      ]},
+    { id:"bundle", title:"가족 결합이나 인터넷 결합, 하고 계세요?", sub:"결합할인은 요금을 줄이는 가장 큰 항목 중 하나예요.",
+      options:[
+        {v:"both", label:"둘 다 하고 있어요"},
+        {v:"family", label:"가족 결합만요"},
+        {v:"internet", label:"인터넷 결합만요"},
+        {v:"none", label:"안 하고 있어요"},
+        {v:"unknown", label:"잘 모르겠어요"}
+      ]},
+    { id:"addons", title:"부가서비스나 휴대폰 보험, 쓰고 계세요?", sub:"안 쓰는 부가서비스가 매달 빠져나가는 경우가 많아요.",
+      options:[
+        {v:"using", label:"쓰고 있어요", small:"뭘 쓰는지 알고 있어요"},
+        {v:"none", label:"안 써요"},
+        {v:"unknown", label:"뭔지 잘 몰라요", small:"청구서에 뭔가 있긴 해요"}
+      ]},
+    { id:"goal", title:"오늘 점검에서 제일 궁금한 건요?", sub:"결과에서 이 부분을 먼저 짚어드릴게요.",
+      options:[
+        {v:"save", label:"요금을 줄이고 싶어요"},
+        {v:"newphone", label:"새 폰으로 바꾸고 싶어요"},
+        {v:"family", label:"가족 요금을 같이 보고 싶어요"},
+        {v:"internet", label:"인터넷·TV까지 같이요"},
+        {v:"justcheck", label:"그냥 점검만 해볼래요"}
+      ]}
+  ];
+
+  var state = { step:0, answers:{} };
+  var quizCard = document.getElementById("quizCard");
+  var resultBox = document.getElementById("result");
+  var stepLabel = document.getElementById("stepLabel");
+  var progressBar = document.getElementById("progressBar");
+  var qTitle = document.getElementById("qTitle");
+  var qSub = document.getElementById("qSub");
+  var optionsBox = document.getElementById("options");
+  var backBtn = document.getElementById("backBtn");
+  var toast = document.getElementById("toast");
+  var lastResultText = "";
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    setTimeout(function(){ toast.classList.remove("show"); }, 2600);
+  }
+
+  function copyText(text, doneMsg){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast(doneMsg); }
+      catch(e){ showToast("복사가 안 됐어요. 화면을 캡처해주세요."); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ showToast(doneMsg); }, fallback);
+    } else { fallback(); }
+  }
+
+  function renderQuestion(){
+    var q = QUESTIONS[state.step];
+    stepLabel.innerHTML = "질문 <b>" + (state.step+1) + "</b> / " + QUESTIONS.length;
+    progressBar.style.width = ((state.step) / QUESTIONS.length * 100) + "%";
+    qTitle.textContent = q.title;
+    qSub.textContent = q.sub;
+    backBtn.hidden = state.step === 0;
+    optionsBox.innerHTML = "";
+    q.options.forEach(function(opt){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt" + (state.answers[q.id] === opt.v ? " picked" : "");
+      var left = document.createElement("span");
+      left.textContent = opt.label;
+      if (opt.small){
+        var sm = document.createElement("small");
+        sm.textContent = opt.small;
+        left.appendChild(sm);
+      }
+      var arr = document.createElement("span");
+      arr.className = "arr"; arr.textContent = "›"; arr.setAttribute("aria-hidden","true");
+      btn.appendChild(left); btn.appendChild(arr);
+      btn.addEventListener("click", function(){
+        state.answers[q.id] = opt.v;
+        if (state.step < QUESTIONS.length - 1){
+          state.step++;
+          renderQuestion();
+        } else {
+          progressBar.style.width = "100%";
+          showResult();
+        }
+      });
+      optionsBox.appendChild(btn);
+    });
+  }
+
+  backBtn.addEventListener("click", function(){
+    if (state.step > 0){ state.step--; renderQuestion(); }
+  });
+
+  function labelOf(qid){
+    var q = null, i;
+    for (i=0;i<QUESTIONS.length;i++){ if (QUESTIONS[i].id===qid) q = QUESTIONS[i]; }
+    if (!q) return "";
+    for (i=0;i<q.options.length;i++){
+      if (q.options[i].v === state.answers[qid]) return q.options[i].label;
+    }
+    return "";
+  }
+
+  function diagnose(){
+    var a = state.answers;
+    var score = 8;               // baseline: almost everyone has something to check
+    var findings = [];           // {tag:'must'|'look'|'ok', title, body}
+    var unknowns = 0;
+    ["carrier","bill","data","contract","bundle","addons"].forEach(function(k){
+      if (a[k] === "unknown") unknowns++;
+    });
+
+    // bill x data mismatch
+    var highBill = (a.bill==="7to9" || a.bill==="over9");
+    var midBill  = (a.bill==="5to7");
+    var lowData  = (a.data==="wifi" || a.data==="under5");
+    if (highBill && lowData){
+      score += 34;
+      findings.push({tag:"must", title:"요금제와 데이터 사용량이 안 맞아 보여요",
+        body:"요금은 높은 구간인데 데이터는 적게 쓰시는 편이에요. 요금제 단계만 낮춰도 매달 차이가 날 수 있는 대표적인 경우입니다."});
+    } else if (highBill && a.data==="around10"){
+      score += 22;
+      findings.push({tag:"must", title:"요금제 단계를 한 번 낮춰볼 여지가 있어요",
+        body:"사용량에 비해 요금 구간이 높은 편이에요. 실제 사용량 기록을 보고 딱 맞는 단계로 맞추는 게 먼저입니다."});
+    } else if (midBill && lowData){
+      score += 18;
+      findings.push({tag:"look", title:"요금제가 사용량보다 한 단계 높을 수 있어요",
+        body:"와이파이 위주이거나 사용량이 적다면, 낮은 요금제로 바꿔도 불편 없이 줄일 수 있는지 확인해볼 만합니다."});
+    } else if (a.bill==="under3" || a.bill==="3to5"){
+      findings.push({tag:"ok", title:"요금 구간 자체는 알뜰한 편이에요",
+        body:"지금 구간이면 요금제보다 결합·부가서비스 쪽에서 새는 돈이 없는지 보는 게 순서입니다."});
+    }
+
+    // bundling
+    if (a.bundle==="none"){
+      score += 24;
+      findings.push({tag:"must", title:"결합할인을 안 받고 계세요",
+        body:"가족 결합이나 인터넷 결합은 조건만 맞으면 매달 꾸준히 빠지는 항목이에요. 가족 구성과 인터넷 회선부터 확인해볼 가치가 큽니다."});
+    } else if (a.bundle==="family" || a.bundle==="internet"){
+      score += 12;
+      findings.push({tag:"look", title:"결합이 한쪽만 걸려 있어요",
+        body:"가족·인터넷 중 한쪽만 결합된 상태예요. 나머지 한쪽까지 묶을 수 있는지 확인하면 추가로 줄 수 있습니다."});
+    } else if (a.bundle==="both"){
+      findings.push({tag:"ok", title:"결합할인은 잘 챙기고 계세요",
+        body:"가족·인터넷 결합이 모두 걸려 있으면 큰 항목은 이미 잡으신 거예요."});
+    }
+
+    // addons
+    if (a.addons==="unknown"){
+      score += 16;
+      findings.push({tag:"must", title:"부가서비스·보험 내역을 모르고 계세요",
+        body:"뭔지 모르는 항목이 매달 빠져나가고 있을 수 있어요. 고지서에서 항목별로 확인하고, 안 쓰는 건 정리하는 게 첫 단계입니다."});
+    } else if (a.addons==="using"){
+      score += 6;
+      findings.push({tag:"look", title:"부가서비스·보험, 실제로 쓰는지 한 번만 점검",
+        body:"가입할 땐 필요했어도 지금은 안 쓰는 항목이 섞여 있는 경우가 많아요. 항목별로 유지/해지를 나눠보면 됩니다."});
+    }
+
+    // contract timing
+    if (a.contract==="done"){
+      score += 14;
+      findings.push({tag:"must", title:"약정이 끝나서 지금이 재설계 적기예요",
+        body:"약정·할부가 끝난 상태면 위약금 걱정 없이 요금제와 결합을 다시 짤 수 있어요. 그냥 두면 할인 없는 요금을 계속 내는 경우가 많습니다."});
+    } else if (a.contract==="under6"){
+      score += 10;
+      findings.push({tag:"look", title:"약정 만료가 6개월 안에 와요",
+        body:"만료 시점에 맞춰 요금제·기기변경 조건을 미리 비교해두면, 급하게 결정하다 손해 보는 일을 막을 수 있어요."});
+    } else if (a.contract==="over12"){
+      findings.push({tag:"ok", title:"지금은 바꾸기보다 지키는 시기예요",
+        body:"약정이 1년 넘게 남았으면 위약금·할부 잔액 때문에 바꾸는 게 손해일 수 있어요. 이럴 땐 부가서비스 정리처럼 약정과 무관한 항목만 손보는 게 맞습니다."});
+    }
+
+    // carrier note
+    if (a.carrier==="mvno" && highBill){
+      score += 10;
+      findings.push({tag:"look", title:"알뜰폰인데 요금이 높은 편이에요",
+        body:"알뜰폰은 요금제가 다양해서, 사용량에 맞는 상품으로 옮기기만 해도 차이가 나는 경우가 있어요."});
+    }
+
+    // unknowns
+    if (unknowns >= 3){
+      score += 12;
+      findings.push({tag:"must", title:"모르는 항목이 " + unknowns + "개예요",
+        body:"내 요금 구조를 모르면 새는 돈도 안 보입니다. 고지서 한 장이면 항목별로 다 확인할 수 있어요. 이게 점검의 시작입니다."});
+    } else if (unknowns > 0){
+      score += unknowns * 3;
+    }
+
+    // goal-specific
+    if (a.goal==="newphone" && (a.contract==="6to12" || a.contract==="over12")){
+      findings.push({tag:"look", title:"새 폰은 남은 할부·위약금부터 계산해야 해요",
+        body:"기기변경 전에 남은 금액을 먼저 확인하면, 지금 바꾸는 게 나은지 만료 후가 나은지 숫자로 비교할 수 있습니다."});
+    }
+    if (a.goal==="family" && a.bundle!=="both"){
+      findings.push({tag:"look", title:"가족 요금은 한 번에 보면 답이 나와요",
+        body:"가족분 요금을 같이 놓고 보면 결합으로 묶을 수 있는 회선이 있는지 바로 보입니다. 가족분 결과도 점검해서 함께 가져오세요."});
+    }
+
+    if (score > 96) score = 96;
+    return { score: score, findings: findings };
+  }
+
+  function showResult(){
+    var d = diagnose();
+    var score = d.score;
+    var title, lead, grade;
+    if (score >= 65){
+      grade = "절약 여지 큼";
+      title = "줄일 수 있는 구멍이 보여요";
+      lead = "확인해볼 항목이 여러 개예요. 고지서와 대조하면 실제로 매달 얼마가 빠지는지 숫자로 나옵니다.";
+    } else if (score >= 40){
+      grade = "절약 여지 있음";
+      title = "몇 가지만 손보면 돼요";
+      lead = "큰 구조는 괜찮은데, 손보면 매달 차이가 나는 항목이 있어요.";
+    } else if (score >= 22){
+      grade = "조금만 점검";
+      title = "대체로 잘 쓰고 계세요";
+      lead = "크게 새는 곳은 안 보여요. 아래 항목만 한 번 확인하면 충분합니다.";
+    } else {
+      grade = "알뜰하게 사용 중";
+      title = "지금도 꽤 알뜰하게 쓰고 계세요";
+      lead = "솔직히 말씀드리면 지금 바꾸는 게 이득이 아닐 수 있어요. 약정 만료 시점만 챙기시면 됩니다.";
+    }
+
+    document.getElementById("rTitle").textContent = title;
+    document.getElementById("rLead").textContent = lead;
+    document.getElementById("scoreGrade").textContent = grade;
+    var now = new Date();
+    document.getElementById("rDate").textContent =
+      now.getFullYear() + "." + (now.getMonth()+1) + "." + now.getDate();
+
+    var ul = document.getElementById("findings");
+    ul.innerHTML = "";
+    var tagText = { must:"꼭 확인", look:"살펴보기", ok:"잘하고 계세요" };
+    d.findings.forEach(function(f){
+      var li = document.createElement("li");
+      var tag = document.createElement("span");
+      tag.className = "tag " + f.tag; tag.textContent = tagText[f.tag];
+      var box = document.createElement("div");
+      var b = document.createElement("b"); b.textContent = f.title;
+      var p = document.createElement("p"); p.textContent = f.body;
+      box.appendChild(b); box.appendChild(p);
+      li.appendChild(tag); li.appendChild(box);
+      ul.appendChild(li);
+    });
+
+    var rows = [
+      ["통신사", labelOf("carrier")],
+      ["월 요금", labelOf("bill")],
+      ["데이터 사용", labelOf("data")],
+      ["약정·할부", labelOf("contract")],
+      ["결합할인", labelOf("bundle")],
+      ["부가서비스·보험", labelOf("addons")],
+      ["궁금한 점", labelOf("goal")]
+    ];
+    var dl = document.getElementById("answers");
+    dl.innerHTML = "";
+    rows.forEach(function(r){
+      var div = document.createElement("div");
+      var dt = document.createElement("dt"); dt.textContent = r[0];
+      var dd = document.createElement("dd"); dd.textContent = r[1];
+      div.appendChild(dt); div.appendChild(dd);
+      dl.appendChild(div);
+    });
+
+    lastResultText =
+      "[신방점 무료 요금 점검 결과]\n" +
+      title + " (절약 여지 " + score + "/100 · " + grade + ")\n\n" +
+      rows.map(function(r){ return "- " + r[0] + ": " + r[1]; }).join("\n") +
+      "\n\n확인할 항목:\n" +
+      d.findings.map(function(f){ return "- [" + tagText[f.tag] + "] " + f.title; }).join("\n") +
+      "\n\n이 결과를 신방점에 보여주시면 고지서와 대조해드립니다.";
+
+    quizCard.hidden = true;
+    resultBox.hidden = false;
+    document.getElementById("scoreNum").textContent = score;
+    requestAnimationFrame(function(){
+      document.getElementById("meterBar").style.width = score + "%";
+    });
+    scrollToEl(resultBox);
+  }
+
+  function scrollToEl(el){
+    // Wait a frame so the show/hide layout settles, then jump to the
+    // element's real position (smooth scrolling overshoots when the
+    // page height changes at the same time).
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        var y = el.getBoundingClientRect().top + window.pageYOffset - 14;
+        window.scrollTo({ top: Math.max(0, y), behavior: "instant" });
+      });
+    });
+  }
+
+  function restart(){
+    state.step = 0;
+    state.answers = {};
+    resultBox.hidden = true;
+    quizCard.hidden = false;
+    document.getElementById("meterBar").style.width = "0";
+    renderQuestion();
+    scrollToEl(quizCard);
+  }
+
+  document.getElementById("copyResultBtn").addEventListener("click", function(){
+    copyText(lastResultText, "결과가 복사됐어요. 매장에서 보여주세요.");
+  });
+  document.getElementById("restartBtn").addEventListener("click", restart);
+  document.getElementById("familyBtn").addEventListener("click", function(){
+    showToast("가족분 휴대폰으로 점검을 시작합니다.");
+    restart();
+  });
+
+  var copyBtns = document.querySelectorAll("[data-copy]");
+  for (var i=0;i<copyBtns.length;i++){
+    copyBtns[i].addEventListener("click", function(){
+      var el = document.getElementById(this.getAttribute("data-copy"));
+      if (el) copyText(el.textContent.trim(), "홍보 문구가 복사됐어요.");
+    });
+  }
+
+  renderQuestion();
+})();
+</script>
+</body>
+</html>
