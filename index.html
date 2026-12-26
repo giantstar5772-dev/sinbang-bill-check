@@ -138,12 +138,6 @@
     background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px}
   .store-card h3{margin:0 0 4px;font-size:1.12rem}
   .store-card p{margin:0;color:var(--ink-2);font-size:.94rem}
-  .plan{margin:14px 0 4px;padding:0;list-style:none;display:grid;gap:10px}
-  .plan li{display:flex;gap:12px;align-items:flex-start;background:var(--surface-2);border-radius:12px;padding:13px 15px}
-  .plan .rank{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;
-    font-weight:800;font-size:.85rem;display:grid;place-items:center;margin-top:1px}
-  .plan b{display:block;font-size:.98rem}
-  .plan p{margin:2px 0 0;color:var(--ink-2);font-size:.9rem}
 
   /* ---------- sections ---------- */
   section.block{margin-top:52px}
@@ -170,23 +164,6 @@
   .faq summary::after{content:"+";margin-left:auto;color:var(--ink-3);font-size:1.25rem;font-weight:600}
   .faq details[open] summary::after{content:"–"}
   .faq p{margin:0 0 16px;color:var(--ink-2);font-size:.95rem}
-
-  /* ---------- owner ---------- */
-  .owner{margin-top:64px;border:1.5px dashed var(--line);border-radius:var(--radius);padding:6px 22px;background:var(--surface)}
-  .owner summary{min-height:52px;display:flex;align-items:center;font-weight:800;cursor:pointer;list-style:none}
-  .owner summary::-webkit-details-marker{display:none}
-  .owner summary::after{content:"+";margin-left:auto;color:var(--ink-3);font-size:1.25rem}
-  .owner[open] summary::after{content:"–"}
-  .owner .inner{padding-bottom:20px}
-  .owner p{color:var(--ink-2);font-size:.94rem}
-  .promo{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
-  .promo h4{margin:0 0 4px;font-size:.98rem}
-  .promo .when{font-size:.84rem;color:var(--ink-3);margin:0 0 10px}
-  .promo pre{
-    margin:0 0 12px;white-space:pre-wrap;word-break:keep-all;font:inherit;font-size:.92rem;
-    background:var(--surface-2);border-radius:10px;padding:14px;color:var(--ink);
-  }
-  .copy-btn{min-height:44px;padding:10px 18px;border-radius:11px;border:none;background:var(--ink);color:var(--bg);font-weight:800;font-size:.92rem}
   footer{margin-top:48px;text-align:center;color:var(--ink-3);font-size:.86rem;line-height:1.7}
   .toast{
     position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
@@ -334,72 +311,6 @@
       </details>
     </div>
   </section>
-
-  <!-- owner tools -->
-  <details class="owner" id="ownerBox">
-    <summary>점장님용 · 홍보 문구와 활용법</summary>
-    <div class="inner">
-      <p>네이버 플레이스 링크는 결과 화면과 매장 안내 카드에 연결해뒀어요. 주소·영업시간·전화는 플레이스에서 바로 보이니 따로 적지 않았습니다.</p>
-      <p><b>이 페이지, 어디에 홍보할까요?</b> 신방동 주민 내방이 목표라 가까운 순서대로 갑니다. 아래 문구의 <b>[점검 페이지 링크]</b> 자리에 이 페이지 공유 링크를 붙여넣어 쓰세요.</p>
-      <ol class="plan">
-        <li><span class="rank">1</span><div><b>네이버 플레이스 (가장 먼저)</b><p>“신방동 KT” 검색해서 들어오는 사람이 제일 많아요. 소개글 첫 줄을 아래 문구로 바꾸고, 소식·사진 캡션에도 점검 링크를 반복 노출하세요. 상담 후 영수증 리뷰를 부탁하면 검색 순위에도 도움이 됩니다.</p></div></li>
-        <li><span class="rank">2</span><div><b>당근 비즈프로필 소식 · 주 2회</b><p>동네 주민에게 바로 닿는 채널이에요. 아래 문구로 올리고, 실제 점검 사례(개인정보 제외)를 한 줄씩 바꿔가며 재게시하세요.</p></div></li>
-        <li><span class="rank">3</span><div><b>카카오채널 단골 안내</b><p>이미 쌓인 단골에게 약정 만료 시기에 맞춰 보내면 재방문으로 이어져요. 전체 발송보다 만료 임박 고객 위주가 효과적입니다.</p></div></li>
-        <li><span class="rank">4</span><div><b>매장 QR · NFC</b><p>카운터·창문·영수증에 QR을 붙이고 NFC 태그에 같은 링크를 걸어두면, 내방 고객이 기다리는 동안 바로 점검하고 상담으로 이어집니다.</p></div></li>
-        <li><span class="rank">5</span><div><b>Threads · 네이버 블로그</b><p>동네 밖 유입과 검색 노출용이에요. 주 2~3회 짧은 글로 점검 사례를 쌓으면 플레이스·당근 문구의 소재도 됩니다.</p></div></li>
-      </ol>
-
-      <div class="promo">
-        <h4>당근 비즈프로필 소식</h4>
-        <p class="when">주 2회 · 조건은 줄마다 나눠 적는 게 신뢰 포인트</p>
-        <pre id="promo1">신방동 주민분들, 휴대폰 요금 1분 무료 점검 해보세요 📱
-
-✔ 이름·전화번호 입력 없음
-✔ 질문 7개면 줄일 여지 있는지 바로 확인
-✔ 점검만 하고 가셔도 됩니다
-
-결과 화면 캡처해서 신방점에 들러주시면 고지서와 하나씩 대조해드립니다.
-안 바꾸는 게 나으면 그대로 쓰시라고 말씀드려요.
-
-👉 무료 점검: [점검 페이지 링크]
-📍 매장 위치·영업시간: [네이버 플레이스 링크]
-#신방동 #휴대폰요금 #요금점검 #기기변경</pre>
-        <button type="button" class="copy-btn" data-copy="promo1">문구 복사</button>
-      </div>
-
-      <div class="promo">
-        <h4>네이버 플레이스 소개 첫 줄</h4>
-        <p class="when">소개글 맨 앞 + 사진 캡션에 반복 노출</p>
-        <pre id="promo2">신방동 휴대폰 대리점 · 기기변경/번호이동 상담, 1분 무료 요금 점검부터 해보세요. 지원금·요금할인·약정을 줄마다 나눠 설명드립니다. [점검 페이지 링크]</pre>
-        <button type="button" class="copy-btn" data-copy="promo2">문구 복사</button>
-      </div>
-
-      <div class="promo">
-        <h4>카카오채널 단골 안내</h4>
-        <p class="when">약정 만료가 가까운 단골에게 시기 맞춰 발송</p>
-        <pre id="promo3">[신방점] 안녕하세요, 김수안 점장입니다.
-약정 만료 시기가 다가와서 안내드려요.
-
-바꾸기 전에 지금 요금부터 1분 점검해보세요.
-줄일 여지가 있는지, 그대로가 나은지 솔직히 알려드립니다.
-
-👉 무료 요금 점검: [점검 페이지 링크]
-결과 캡처해서 들러주시면 고지서와 대조해드릴게요.</pre>
-        <button type="button" class="copy-btn" data-copy="promo3">문구 복사</button>
-      </div>
-
-      <div class="promo">
-        <h4>Threads · SNS 짧은 글</h4>
-        <p class="when">주 2~3회 · 실제 점검 사례(개인정보 제외)와 함께</p>
-        <pre id="promo4">휴대폰 요금, 매달 새는 돈 없을까요?
-이름·번호 입력 없이 1분 점검 만들었습니다.
-안 바꾸는 게 나으면 결과에 그대로 나와요.
-신방동 주민분들, 결과 캡처해서 들러주세요.
-[점검 페이지 링크]</pre>
-        <button type="button" class="copy-btn" data-copy="promo4">문구 복사</button>
-      </div>
-    </div>
-  </details>
 
   <footer>
     신방점 무료 요금 점검 · 점검 결과는 참고용이며 실제 절약 금액은 고지서 확인 후 확정됩니다.<br>
@@ -761,14 +672,6 @@
     showToast("가족분 휴대폰으로 점검을 시작합니다.");
     restart();
   });
-
-  var copyBtns = document.querySelectorAll("[data-copy]");
-  for (var i=0;i<copyBtns.length;i++){
-    copyBtns[i].addEventListener("click", function(){
-      var el = document.getElementById(this.getAttribute("data-copy"));
-      if (el) copyText(el.textContent.trim(), "홍보 문구가 복사됐어요.");
-    });
-  }
 
   renderQuestion();
 })();
